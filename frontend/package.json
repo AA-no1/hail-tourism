@@ -1,0 +1,8 @@
+{
+  "name": "hail-tourism-frontend",
+  "version": "1.6.0",
+  "description": "واجهة وجهتك في حائل (HTML/CSS/JS ثابتة) — تتصل بالباك عبر config.js",
+  "private": true,
+  "scripts": { "start": "node serve.js" },
+  "engines": { "node": ">=18" }
+}

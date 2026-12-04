@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>لوحة التحكم | وجهتك في حائل</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-wrap" id="login" hidden>
+    <form class="login-card stack" id="loginForm">
+      <div style="text-align:end"><button class="lang-btn lang-btn-dark" type="button" lang="en">English</button></div>
+      <div style="text-align:center;font-size:2.4rem" aria-hidden="true">⛰️</div>
+      <h1 style="text-align:center" data-i18n="a.loginTitle">لوحة تحكم الموظفين</h1>
+      <p class="hint" style="text-align:center;margin:0" data-i18n="a.loginSub">وجهتك في حائل · أمانة منطقة حائل</p>
+      <div><label class="f" for="lgUser" data-i18n="a.username">اسم المستخدم</label><input id="lgUser" type="text" autocomplete="username" dir="ltr" required></div>
+      <div><label class="f" for="lgPass" data-i18n="a.password">كلمة المرور</label><input id="lgPass" type="password" autocomplete="current-password" dir="ltr" required></div>
+      <div id="lgMsg" hidden></div>
+      <button class="btn block" type="submit" data-i18n="a.login">دخول</button>
+      <a href="index.html" style="text-align:center" data-i18n="a.backSite">→ العودة للموقع</a>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="admin-top">
+      <div class="wrap bar">
+        <strong data-i18n="a.panelTitle">⛰️ لوحة تحكم وجهتك في حائل</strong>
+        <div class="who">
+          <span id="whoami"></span>
+          <button class="lang-btn" type="button" lang="en">English</button>
+          <a href="index.html" style="color:#fff" target="_blank" rel="noopener" data-i18n="a.viewSite">عرض الموقع ↗</a>
+          <button class="btn secondary small" id="logoutBtn" type="button" data-i18n="a.logout">خروج</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab" role="tab" data-tab="overview" aria-selected="true" data-i18n="a.tabOverview">📊 نظرة عامة</button>
+        <button class="tab" role="tab" data-tab="status" aria-selected="false" data-i18n="a.tabStatus">🚦 حالة المواقع</button>
+        <button class="tab" role="tab" data-tab="places" aria-selected="false" data-admin data-i18n="a.tabPlaces">📍 إدارة الأماكن</button>
+        <button class="tab" role="tab" data-tab="reviews" aria-selected="false" data-i18n="a.tabReviews">💬 التقييمات</button>
+        <button class="tab" role="tab" data-tab="data" aria-selected="false" data-admin data-i18n="a.tabData">🗄️ البيانات والتصدير</button>
+        <button class="tab" role="tab" data-tab="account" aria-selected="false" data-i18n="a.tabAccount">👤 الحساب والموظفون</button>
+      </div>
+
+      <section id="tab-overview"></section>
+
+      <section id="tab-status" hidden>
+        <p class="hint" data-i18n="a.statusHint">غيّر الحالة أو مستوى الازدحام ثم اضغط «حفظ» — يظهر التحديث للزوار فوراً. الحالة التي تتجاوز 24 ساعة بلا تحديث تظهر للزوار بتنبيه.</p>
+        <div class="panel table-wrap"><table id="statusTable"></table></div>
+      </section>
+
+      <section id="tab-places" hidden>
+        <p><button class="btn" id="addPlace" type="button" data-i18n="a.addPlace">＋ إضافة مكان جديد</button></p>
+        <div class="panel table-wrap"><table id="placesTable"></table></div>
+      </section>
+
+      <section id="tab-reviews" hidden>
+        <div class="panel table-wrap"><table id="reviewsTable"></table></div>
+      </section>
+
+      <section id="tab-data" hidden></section>
+
+      <section id="tab-account" hidden>
+        <div class="two-col">
+          <div class="panel">
+            <h2 data-i18n="a.changePw">تغيير كلمة المرور</h2>
+            <form id="pwForm" class="stack">
+              <div><label class="f" for="pwCur" data-i18n="a.curPw">كلمة المرور الحالية</label><input id="pwCur" type="password" autocomplete="current-password" dir="ltr" required></div>
+              <div><label class="f" for="pwNew" data-i18n="a.newPw">كلمة المرور الجديدة (8 أحرف على الأقل)</label><input id="pwNew" type="password" autocomplete="new-password" dir="ltr" minlength="8" required></div>
+              <div id="pwMsg" hidden></div>
+              <button class="btn" type="submit" data-i18n="a.savePw">حفظ كلمة المرور</button>
+            </form>
+          </div>
+          <div class="panel" id="usersPanel" data-admin>
+            <h2 data-i18n="a.staff">الموظفون</h2>
+            <div class="table-wrap"><table id="usersTable"></table></div>
+            <h3 style="margin-top:1rem" data-i18n="a.addStaff">إضافة موظف</h3>
+            <form id="userForm" class="stack">
+              <input id="usName" type="text" placeholder="الاسم الكامل" data-i18n-ph="a.fullName" maxlength="60" required>
+              <input id="usUser" type="text" placeholder="اسم المستخدم (إنجليزي)" data-i18n-ph="a.usernamePh" dir="ltr" pattern="[A-Za-z0-9_.\-]{3,30}" required>
+              <input id="usPass" type="password" placeholder="كلمة مرور مؤقتة (8 أحرف+)" data-i18n-ph="a.tempPw" dir="ltr" minlength="8" autocomplete="new-password" required>
+              <select id="usRole"><option value="staff" data-i18n="a.roleStaff">موظف (تحديث الحالات والتقييمات)</option><option value="admin" data-i18n="a.roleAdmin">مدير (كل الصلاحيات)</option></select>
+              <div id="usMsg" hidden></div>
+              <button class="btn" type="submit" data-i18n="a.add">إضافة</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="placeDialog">
+    <form id="placeForm" method="dialog">
+      <header><h2 id="dlgTitle" style="margin:0">مكان</h2><button class="btn secondary small" type="button" id="dlgClose" aria-label="إغلاق" data-i18n-aria="a.close">✕</button></header>
+      <div class="body">
+        <div class="full"><label class="f" for="fName" data-i18n="a.fName">اسم المكان *</label><input id="fName" type="text" maxlength="80" required></div>
+        <div><label class="f" for="fType" data-i18n="a.fType">النوع *</label><select id="fType"></select></div>
+        <div><label class="f" for="fArea" data-i18n="a.fArea">المنطقة / الموقع</label><input id="fArea" type="text" maxlength="80" placeholder="مثال: شمال مدينة حائل" data-i18n-ph="a.fAreaPh"></div>
+        <div class="full"><label class="f" for="fDesc" data-i18n="a.fDesc">الوصف *</label><textarea id="fDesc" maxlength="1500" required></textarea></div>
+        <div><label class="f" for="fLat" data-i18n="a.fLat">خط العرض *</label><input id="fLat" type="number" step="any" dir="ltr" required></div>
+        <div><label class="f" for="fLng" data-i18n="a.fLng">خط الطول *</label><input id="fLng" type="number" step="any" dir="ltr" required></div>
+        <div class="full hint" data-i18n="a.coordsHint">للحصول على الإحداثيات: افتح المكان في خرائط قوقل، اضغط مطولاً على الموقع، ثم انسخ الرقمين.</div>
+        <div><label class="f" for="fRoad" data-i18n="a.fRoad">نوع الطريق</label><select id="fRoad"></select></div>
+        <div><label class="f" for="fHours" data-i18n="a.fHours">أوقات الزيارة</label><input id="fHours" type="text" maxlength="60" placeholder="مثال: من 8 صباحاً إلى 10 مساءً" data-i18n-ph="a.fHoursPh"></div>
+        <div class="full"><label class="f" for="fSeason" data-i18n="a.fSeason">أفضل موسم للزيارة</label><input id="fSeason" type="text" maxlength="60"></div>
+        <div class="full checks">
+          <label><input type="checkbox" id="fCamping"> <span data-i18n="a.fCamping">يصلح للتخييم</span></label>
+          <label><input type="checkbox" id="f4x4"> <span data-i18n="a.f4x4">يحتاج دفع رباعي</span></label>
+          <label><input type="checkbox" id="fFamily"> <span data-i18n="a.fFamily">مناسب للعائلات</span></label>
+          <label><input type="checkbox" id="fFree"> <span data-i18n="a.fFree">الدخول مجاني</span></label>
+        </div>
+        <div class="full"><label class="f" for="fDirs" data-i18n="a.fDirs">طريقة الوصول (كل خطوة في سطر)</label><textarea id="fDirs"></textarea></div>
+        <div><label class="f" for="fFac" data-i18n="a.fFac">الخدمات المتوفرة (كل خدمة في سطر)</label><textarea id="fFac"></textarea></div>
+        <div><label class="f" for="fTips" data-i18n="a.fTips">نصائح للزوار (كل نصيحة في سطر)</label><textarea id="fTips"></textarea></div>
+        <div class="full photo-box">
+          <label class="f" for="photoFile" data-i18n="a.photo">صورة المكان</label>
+          <div id="photoPrev" class="photo-prev"></div>
+          <div class="photo-actions">
+            <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
+            <button class="btn danger small" type="button" id="photoDel" hidden data-i18n="a.photoRemove">حذف الصورة</button>
+          </div>
+          <div class="hint" id="photoHint" data-i18n="a.photoHint">JPG أو PNG أو WebP، وتُصغَّر تلقائياً. تُحفظ فور اختيارها.</div>
+        </div>
+        <div class="full en-sep"><strong data-i18n="a.enTitle">النسخة الإنجليزية (اختيارية)</strong></div>
+        <div class="full"><label class="f" for="eName" data-i18n="a.eName">Name</label><input id="eName" type="text" maxlength="80" dir="ltr"></div>
+        <div><label class="f" for="eArea" data-i18n="a.fArea">Area / location</label><input id="eArea" type="text" maxlength="80" dir="ltr"></div>
+        <div><label class="f" for="eHours" data-i18n="a.fHours">Visiting hours</label><input id="eHours" type="text" maxlength="60" dir="ltr"></div>
+        <div class="full"><label class="f" for="eDesc" data-i18n="a.eDesc">Description</label><textarea id="eDesc" maxlength="1500" dir="ltr"></textarea></div>
+        <div class="full"><label class="f" for="eSeason" data-i18n="a.fSeason">Best season</label><input id="eSeason" type="text" maxlength="60" dir="ltr"></div>
+        <div class="full"><label class="f" for="eDirs" data-i18n="a.fDirs">Directions (one step per line)</label><textarea id="eDirs" dir="ltr"></textarea></div>
+        <div><label class="f" for="eFac" data-i18n="a.fFac">Facilities (one per line)</label><textarea id="eFac" dir="ltr"></textarea></div>
+        <div><label class="f" for="eTips" data-i18n="a.fTips">Visitor tips (one per line)</label><textarea id="eTips" dir="ltr"></textarea></div>
+        <div class="full" id="fMsg" hidden></div>
+      </div>
+      <footer><button class="btn" type="submit" id="dlgSave" data-i18n="a.save">حفظ</button><button class="btn secondary" type="button" id="dlgCancel" data-i18n="a.cancel">إلغاء</button></footer>
+    </form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/i18n-admin.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

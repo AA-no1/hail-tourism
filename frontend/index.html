@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>وجهتك في حائل | دليل الأماكن السياحية</title>
+  <meta name="description" content="اعرف حالة الأماكن السياحية في حائل قبل الخروج: هل هي متاحة؟ مزدحمة؟ وكيف تصل إليها؟">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">⛰️</span>
+        <span><strong data-i18n="brandName">وجهتك في حائل</strong><small data-i18n="brandSub">معلومات محدّثة من أمانة منطقة حائل</small></span>
+      </a>
+      <nav data-i18n-aria="navAria" aria-label="التنقل الرئيسي">
+        <a href="index.html" data-i18n="navPlaces">الأماكن</a>
+        <button class="lang-btn" id="langBtn" type="button" lang="en">English</button>
+        <a href="admin.html" class="btn-ghost" data-i18n="navStaff">دخول الموظفين</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <svg class="hero-art" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ha-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1b3d"/><stop offset=".55" stop-color="#b4532a"/><stop offset="1" stop-color="#f0a35e"/></linearGradient>
+        <radialGradient id="ha-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c9"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="1440" height="360" fill="url(#ha-sky)"/>
+      <g fill="#fff" opacity=".7"><circle cx="120" cy="40" r="1.6"/><circle cx="260" cy="90" r="1.2"/><circle cx="420" cy="30" r="1.5"/><circle cx="610" cy="70" r="1.2"/><circle cx="880" cy="36" r="1.6"/><circle cx="1090" cy="80" r="1.2"/><circle cx="1290" cy="42" r="1.5"/></g>
+      <circle cx="1080" cy="215" r="150" fill="url(#ha-sun)"/>
+      <circle cx="1080" cy="215" r="46" fill="#fff0bd"/>
+      <path d="M0 270 L130 205 L200 240 L330 160 L420 225 L520 190 L640 250 L760 200 L880 262 L1010 215 L1130 258 L1260 205 L1360 245 L1440 220 V360 H0Z" fill="#6b2f18" opacity=".55"/>
+      <path d="M0 300 L90 250 L170 280 L300 205 L380 260 L470 225 L580 290 L690 240 L810 292 L940 250 L1060 296 L1190 258 L1300 292 L1440 262 V360 H0Z" fill="#4a2012" opacity=".75"/>
+      <path d="M0 335 C120 305 220 320 340 330 C480 342 560 312 700 318 C860 326 940 346 1100 330 C1240 316 1340 322 1440 338 V360 H0Z" fill="#2a1c14"/>
+      <path d="M0 352 C200 336 360 350 560 346 C760 342 980 352 1200 344 C1300 340 1380 346 1440 350 V360 H0Z" fill="#1f130d"/>
+    </svg>
+    <div class="wrap hero-in">
+      <span class="hero-badge" data-i18n="heroBadge">أمانة منطقة حائل</span>
+      <h1 data-i18n="heroTitle">اعرف قبل ما تطلع من البيت</h1>
+      <p data-i18n="heroText">حالة الأماكن السياحية في حائل لحظة بلحظة: متاحة أو مزدحمة، طريقة الوصول، وهل تناسب التخييم أو تحتاج دفع رباعي.</p>
+      <div class="live" id="live" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <div class="filters" role="search">
+      <input id="q" type="search" data-i18n-ph="searchPh" data-i18n-aria="searchAria" placeholder="ابحث عن مكان... مثال: جبل، قلعة، تخييم" aria-label="ابحث عن مكان">
+      <select id="type" data-i18n-aria="typeAria" aria-label="نوع المكان"><option value="" data-i18n="allTypes">كل الأنواع</option></select>
+      <div class="chips" role="group" data-i18n-aria="chipsAria" aria-label="تصفية سريعة">
+        <button class="chip" data-f="suitable" data-i18n="fSuitable" aria-pressed="false">✅ مناسب الآن</button>
+        <button class="chip" data-f="camping" data-i18n="fCamping" aria-pressed="false">⛺ يصلح للتخييم</button>
+        <button class="chip" data-f="family" data-i18n="fFamily" aria-pressed="false">👨‍👩‍👧 مناسب للعائلات</button>
+        <button class="chip" data-f="no4x4" data-i18n="fNo4x4" aria-pressed="false">🚗 بدون دفع رباعي</button>
+        <button class="chip" id="favChip" data-f="fav" data-i18n="fFav" aria-pressed="false" hidden>❤ مفضلتي</button>
+      </div>
+    </div>
+
+    <p class="result-count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h2 data-i18n="emptyTitle">ما لقينا أماكن مطابقة</h2>
+      <p data-i18n="emptyText">جرّب تغيير البحث أو إلغاء بعض الفلاتر.</p>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
