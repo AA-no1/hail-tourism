@@ -1,0 +1,16 @@
+{
+  "name": "hail-tourism-backend",
+  "version": "1.6.0",
+  "description": "باك وجهتك في حائل — واجهة API فقط (JSON) مع حفظ البيانات في مجلد data",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "demo": "node scripts/seed-demo.js",
+    "test": "node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
