@@ -1,0 +1,14 @@
+{
+  "name": "hail-tourism",
+  "version": "1.6.0",
+  "description": "وجهتك في حائل — backend (API) + frontend (واجهة) منفصلان",
+  "private": true,
+  "scripts": {
+    "start": "node run-all.js",
+    "backend": "node backend/server.js",
+    "frontend": "node frontend/serve.js",
+    "demo": "node backend/scripts/seed-demo.js",
+    "test": "node backend/scripts/smoke-test.js"
+  },
+  "engines": { "node": ">=18" }
+}

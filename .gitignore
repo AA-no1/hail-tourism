@@ -1,0 +1,10 @@
+node_modules/
+backend/data/places.json
+backend/data/reviews.json
+backend/data/visits.json
+backend/data/users.json
+backend/data/visitors.json
+backend/data/activity.json
+backend/data/meta.json
+backend/data/*.tmp
+backend/data/uploads/
