@@ -354,22 +354,35 @@ function chunkText(text, max = 200) {
   return out;
 }
 
+async function translateChunk(chunk, from, to, email) {
+  const u = new URL(TRANSLATE_API);
+  u.searchParams.set('q', chunk);
+  u.searchParams.set('langpair', `${from}|${to}`);
+  if (email) u.searchParams.set('de', email);
+  const res = await fetch(u, { signal: AbortSignal.timeout(8000) });
+  const data = await res.json();
+  const out = data && data.responseData && data.responseData.translatedText;
+  if (Number(data && data.responseStatus) !== 200 || typeof out !== 'string' || !out) {
+    throw new Error('translate service answered ' + (data && data.responseStatus) + ': ' + String((data && (data.responseDetails || out)) || '').slice(0, 120));
+  }
+  return out;
+}
+
 async function translateText(text, from, to) {
   const parts = [];
   for (const chunk of chunkText(text)) {
-    const u = new URL(TRANSLATE_API);
-    u.searchParams.set('q', chunk);
-    u.searchParams.set('langpair', `${from}|${to}`);
-    if (TRANSLATE_EMAIL) u.searchParams.set('de', TRANSLATE_EMAIL);
-    let data;
+    let out;
     try {
-      const res = await fetch(u, { signal: AbortSignal.timeout(8000) });
-      data = await res.json();
-    } catch {
-      throw httpError(502, 'تعذّرت الترجمة الآن، حاول لاحقاً');
-    }
-    const out = data && data.responseData && data.responseData.translatedText;
-    if (Number(data && data.responseStatus) !== 200 || typeof out !== 'string' || !out) {
+      try {
+        out = await translateChunk(chunk, from, to, TRANSLATE_EMAIL);
+      } catch (e) {
+        // البريد قد يكون غير صالح عند الخدمة، فنحاول مرة بدونه
+        if (!TRANSLATE_EMAIL) throw e;
+        console.error('[translate] with email failed:', e.message);
+        out = await translateChunk(chunk, from, to, '');
+      }
+    } catch (e) {
+      console.error('[translate] failed:', e.message);
       throw httpError(502, 'تعذّرت الترجمة الآن، حاول لاحقاً');
     }
     parts.push(out);
